@@ -368,10 +368,14 @@
   .arc-line::after {
     background: linear-gradient(90deg, rgba(0,113,227,0.65), rgba(13,148,136,0.4));
   }
-  .hub-mini {
-    font-size: 11px;
+  .hub-row {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 12px;
     color: var(--sub);
-    white-space: nowrap;
+    background: rgba(15, 23, 42, 0.035);
+    border-radius: 10px;
+    padding: 5px 10px;
   }
 
   .margin-banner {
@@ -1087,7 +1091,6 @@ function renderHero(cur, best) {
     +     '<div class="clk-mid">'
     +       '<span class="dur-badge">全程 ' + durFmt(cur.dur) + '</span>'
     +       '<div class="arc-line">✈️</div>'
-    +       '<div class="hub-mini">' + esc(f.from.replace(/^上海|^北京/g, "")) + ' ' + esc(f.dep) + ' → ' + esc(f.to.replace(/^上海|^北京/g, "")) + ' ' + esc(f.arr) + '</div>'
     +     '</div>'
     +     '<div class="clk-block right">'
     +       '<div class="clk-label">抵达' + esc(DATA.destShort) + '</div>'
@@ -1095,6 +1098,7 @@ function renderHero(cur, best) {
     +       '<div class="clk-place">' + esc(DATA.dest) + '</div>'
     +     '</div>'
     +   '</div>'
+    +   '<div class="hub-row">✈️ ' + esc(f.from) + ' ' + esc(f.dep) + ' 起飞 → ' + esc(f.to) + ' ' + esc(f.arr) + ' 落地</div>'
     +   '<div class="margin-banner' + (marginWarn ? ' warn' : '') + '"><span>' + marginText + '</span></div>'
     + '</div>'
     + '<div class="pass-tear"><i class="notch-l"></i><i class="notch-r"></i></div>'
