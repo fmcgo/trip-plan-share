@@ -280,18 +280,13 @@
     position: absolute;
     top: 13px;
     width: 50%;
-    height: 220px;
+    height: 230px;
     filter: blur(22px);
-    opacity: 0.78;
+    opacity: 0.82;
+    background: conic-gradient(from 180deg at 100% 0%, var(--lamp-core) 0deg, rgba(56,189,248,0.18) 26deg, transparent 62deg, transparent 360deg);
   }
-  .lamp-cone-l {
-    left: 0;
-    background: conic-gradient(from 70deg at 100% 0%, var(--lamp-core) 0deg, transparent 58deg, transparent 360deg);
-  }
-  .lamp-cone-r {
-    right: 0;
-    background: conic-gradient(from 232deg at 0% 0%, transparent 0deg, transparent 70deg, var(--lamp-core) 128deg);
-  }
+  .lamp-cone-l { left: 0; }
+  .lamp-cone-r { right: 0; transform: scaleX(-1); }
   .lamp-core-glow {
     position: absolute;
     top: 8px;
@@ -1061,7 +1056,7 @@
   }
   .tl-b.exp { color: var(--amber); background: var(--amber-soft); border-color: rgba(251,191,36,0.25); }
 
-  /* Real SVG Map container harmonized for both Night & Day */
+  /* Real SVG Map — Obsidian Avionics Tactical HUD (Night) + Crisp Editorial (Day) */
   .gp { display: none; }
   .gp.active { display: block; }
   .legend{display:flex;flex-wrap:wrap;gap:9px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:11.5px;color:var(--sub)}
@@ -1099,12 +1094,175 @@
   .st-q{font-size:11px;color:var(--sub)}
   @media (max-width:700px){.st-row{grid-template-columns:1fr}}
   .map-surface {
-    margin-top: 10px;
-    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 12px;
+    border-radius: 18px;
+    background:
+      radial-gradient(480px 220px at 50% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
+      linear-gradient(165deg, #0b1120 0%, #070b15 100%);
+    color: var(--ink);
+    padding: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 16px 40px rgba(0, 0, 0, 0.42);
+    --ink: #f1f5f9;
+    --sub: #94a3b8;
+    --line: rgba(148, 163, 184, 0.16);
+    --acc: #0284c7;
+    --acc2: rgba(56, 189, 248, 0.16);
+    --card: rgba(15, 23, 42, 0.76);
+  }
+  /* Subtle avionics radar light sweep across map stage */
+  .map-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 36%, rgba(56, 189, 248, 0.065) 50%, transparent 64%);
+    transform: translateX(-100%);
+    animation: hudSweep 8.5s ease-in-out infinite;
+  }
+  @keyframes hudSweep {
+    0%, 62% { transform: translateX(-100%); }
+    100%    { transform: translateX(120%); }
+  }
+  .map-surface .legend {
+    position: relative;
+    z-index: 1;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 12px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+  }
+  .map-surface .legend .sw.road { background: #2dd4bf; box-shadow: 0 0 8px rgba(45, 212, 191, 0.75); }
+  .map-surface .legend .sw.air { border-top-color: #38bdf8; filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.8)); }
+  .map-surface .legend .mk.door { border-color: #2dd4bf; background: #0b1120; box-shadow: 0 0 8px rgba(45, 212, 191, 0.7); }
+  .map-surface .legend .mk.air { border-color: #38bdf8; background: #0b1120; box-shadow: 0 0 8px rgba(56, 189, 248, 0.7); }
+
+  /* Uiverse dark-glass tactile map tabs (View switcher + Zoom switcher) */
+  .map-surface .vm-bar, .map-surface .mv-bar {
+    position: relative;
+    z-index: 1;
+    gap: 6px;
+  }
+  .map-surface .vm-bar label, .map-surface .mv-bar label {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    color: #cbd5e1;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: all 0.2s cubic-bezier(0.22, 1.2, 0.36, 1);
+  }
+  .map-surface .vm-bar label:hover, .map-surface .mv-bar label:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .map-surface .card {
+    position: relative;
+    z-index: 1;
+    background: rgba(11, 17, 32, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .map-surface .card h3 { color: #f1f5f9; }
+  .map-surface .card .cap { color: #94a3b8; }
+  .map-surface .st-row {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .map-surface .st-row:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: translateY(-1px);
+  }
+  .map-surface .st-title { color: #f1f5f9; }
+  .map-surface .st-meta, .map-surface .st-sub { color: #94a3b8; }
+
+  /* Surgical Night-mode SVG Avionics HUD re-coloring (zero filter:invert muddiness!) */
+  html[data-theme="night"] .map-surface svg {
+    border-radius: 12px;
+  }
+  html[data-theme="night"] .map-surface svg rect[fill="#ffffff"] {
+    fill: #080d19 !important;
+  }
+  html[data-theme="night"] .map-surface svg [stroke="#f1f5f9"],
+  html[data-theme="night"] .map-surface svg [stroke="#eef1f4"],
+  html[data-theme="night"] .map-surface svg [stroke="#e3e7ec"] {
+    stroke: rgba(148, 163, 184, 0.15) !important;
+  }
+  /* Urban radar halos */
+  html[data-theme="night"] .map-surface svg [fill="#ecfdf5"],
+  html[data-theme="night"] .map-surface svg [fill="#d1fae5"] {
+    fill: rgba(45, 212, 191, 0.09) !important;
+  }
+  html[data-theme="night"] .map-surface svg [stroke="#6ee7b7"] {
+    stroke: rgba(45, 212, 191, 0.44) !important;
+  }
+  html[data-theme="night"] .map-surface svg [fill="#eff6ff"] {
+    fill: rgba(56, 189, 248, 0.12) !important;
+  }
+  html[data-theme="night"] .map-surface svg [stroke="#93c5fd"] {
+    stroke: rgba(56, 189, 248, 0.50) !important;
+  }
+  /* Luminous glowing trajectories + animated flight corridor flow */
+  html[data-theme="night"] .map-surface svg path[stroke="#059669"] {
+    stroke: #2dd4bf !important;
+    filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.72));
+  }
+  html[data-theme="night"] .map-surface svg path[stroke="#2563eb"] {
+    stroke: #38bdf8 !important;
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+    animation: routeDashFlow 2.6s linear infinite;
+  }
+  @keyframes routeDashFlow {
+    from { stroke-dashoffset: 24; }
+    to   { stroke-dashoffset: 0; }
+  }
+  /* Bright avionics icons & markers */
+  html[data-theme="night"] .map-surface svg [fill="#1d4ed8"] {
+    fill: #7dd3fc !important;
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+  }
+  html[data-theme="night"] .map-surface svg [fill="#059669"],
+  html[data-theme="night"] .map-surface svg [fill="#047857"],
+  html[data-theme="night"] .map-surface svg [fill="#0b6b5f"] {
+    fill: #34d399 !important;
+  }
+  html[data-theme="night"] .map-surface svg circle[fill="#ffffff"] {
+    fill: #0b1120 !important;
+  }
+  /* Crisp frost typography & scale bars on dark radar */
+  html[data-theme="night"] .map-surface svg text[fill="#1b1f24"] {
+    fill: #f1f5f9 !important;
+  }
+  html[data-theme="night"] .map-surface svg text[fill="#5c6672"],
+  html[data-theme="night"] .map-surface svg text[fill="#64748b"] {
+    fill: #94a3b8 !important;
+  }
+  html[data-theme="night"] .map-surface svg text[fill="#047857"],
+  html[data-theme="night"] .map-surface svg text[fill="#059669"] {
+    fill: #5eead4 !important;
+  }
+  html[data-theme="night"] .map-surface svg text[fill="#1d4ed8"] {
+    fill: #7dd3fc !important;
+  }
+  html[data-theme="night"] .map-surface svg [stroke="#64748b"],
+  html[data-theme="night"] .map-surface svg [stroke="#94a3b8"] {
+    stroke: #64748b !important;
+  }
+
+  /* Day mode: cleanly restore crisp architectural white surface */
+  html[data-theme="day"] .map-surface {
     background: #ffffff;
-    color: #1b1f24;
-    padding: 12px;
-    border: 1px solid var(--line);
+    border-color: rgba(15, 23, 42, 0.10);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     --ink: #1b1f24;
     --sub: #5c6672;
     --line: #e3e7ec;
@@ -1112,8 +1270,21 @@
     --acc2: #e0f2fe;
     --card: #ffffff;
   }
-  .map-surface .card { box-shadow: none; border: 1px solid #e3e7ec; }
-  .map-surface .legend { border-color: #e3e7ec; background: #f8fafc; }
+  html[data-theme="day"] .map-surface::after { display: none; }
+  html[data-theme="day"] .map-surface .legend { background: #f8fafc; border-color: #e3e7ec; color: #475569; }
+  html[data-theme="day"] .map-surface .legend .sw.road { background: #059669; box-shadow: none; }
+  html[data-theme="day"] .map-surface .legend .sw.air { border-top-color: #2563eb; filter: none; }
+  html[data-theme="day"] .map-surface .legend .mk.door { border-color: #059669; background: #fff; box-shadow: none; }
+  html[data-theme="day"] .map-surface .legend .mk.air { border-color: #2563eb; background: #fff; box-shadow: none; }
+  html[data-theme="day"] .map-surface .vm-bar label,
+  html[data-theme="day"] .map-surface .mv-bar label { background: #f8fafc; border-color: #cbd5e1; color: #334155; }
+  html[data-theme="day"] .map-surface .card { background: #ffffff; border-color: #e3e7ec; box-shadow: none; }
+  html[data-theme="day"] .map-surface .card h3 { color: #0f172a; }
+  html[data-theme="day"] .map-surface .card .cap { color: #64748b; }
+  html[data-theme="day"] .map-surface .st-row { background: #fafbfc; border-color: #e3e7ec; }
+  html[data-theme="day"] .map-surface .st-title { color: #0f172a; }
+  html[data-theme="day"] .map-surface .st-meta,
+  html[data-theme="day"] .map-surface .st-sub { color: #64748b; }
 
   /* Hotels */
   .h-grid {
@@ -1327,7 +1498,7 @@
   .hide { display: none !important; }
 
   @media (prefers-reduced-motion: reduce) {
-    .pass-beam, .lamp-bar, .beam-path, .shiny-badge::after, .btn-trail::after, .plane-ico, .stagger-in {
+    .pass-beam, .lamp-bar, .beam-path, .shiny-badge::after, .btn-trail::after, .plane-ico, .stagger-in, .map-surface::after, html[data-theme="night"] .map-surface svg path[stroke="#2563eb"] {
       animation: none !important; opacity: 1 !important; transform: none !important;
     }
   }
